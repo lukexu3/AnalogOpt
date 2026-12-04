@@ -1,0 +1,17 @@
+# Generated local results and machine-specific state must never be published.
+/outputs/
+/.tmp/
+/.tools/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.lnk
+*.raw
+*.log
+
+# Keep local project records outside this showcase.
+/private/
+/Review/
+/research_workspace/

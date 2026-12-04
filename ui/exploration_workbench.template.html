@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-exploration-build="__EXPLORATION_STATE__">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnalogOpt Workbench · Experiment Exploration</title>
+  <style>__STYLES__</style><style>__ANALYSIS_STYLES__</style><style>__EXPLORATION_STYLES__</style>
+  <!-- TEMPLATE_ONLY_START -->
+  <style>.analysis-rail,.analysis-page{display:none!important}.template-warning{font:18px/1.7 sans-serif;max-width:800px;margin:10vh auto;padding:32px}</style>
+  <!-- TEMPLATE_ONLY_END -->
+</head>
+<body class="analysis-workbench exploration-workbench">
+  <!-- TEMPLATE_ONLY_START -->
+  <section class="template-warning" role="alert">SOURCE TEMPLATE / 源码模板。Run <code>python -B scripts/build_exploration_workbench.py</code>, then open the printed browser address. Generate first; this is not the built Workbench.</section>
+  <!-- TEMPLATE_ONLY_END -->
+  <aside class="analysis-rail" aria-label="Workbench navigation">
+    <a class="analysis-brand" href="#home"><span class="brand-name">Analog<span>Opt</span></span><small>ENGINEERING WORKBENCH</small></a>
+    <p class="eyebrow">WORKSPACE / 工作区</p>
+    <nav><a id="explorationHomeNav" href="#home">01 Experiments / 实验总览</a><a id="explorationNav" href="#explore">02 Parameter Exploration / 参数探索</a><a id="gridModuleNav" hidden>03 Grid Results / 网格结果</a><a id="pointAnalysisNav" hidden>04 Point Analysis / 设计点分析</a></nav>
+    <div class="rail-scope"><span class="rail-scope-tag">SAVED RESULTS</span><p>SPICE-Native,<br>Evidence-Linked.</p><small>Read-only experiments.<br>No new simulation / 不启动仿真。</small></div>
+  </aside>
+  <div class="analysis-page">
+    <header class="analysis-topbar"><span id="explorationBreadcrumb">Workbench / Experiments</span><span class="offline-label">OFFLINE / READ ONLY</span></header>
+    <main class="analysis-main">
+      <noscript>Enable local JavaScript to browse saved experiments. No network is needed.</noscript>
+      <section id="experimentHome">
+        <header class="home-intro"><p class="eyebrow">ENGINEERING EXPLORATION</p><h1>AnalogOpt<br><span>Engineering Workbench</span></h1><p>Browse experiments. Follow each point back to its circuit and evidence.<br>从实验总览进入参数曲线，再查看真实设计点的电路、工作点、频响与证据。</p></header>
+        <div id="experimentCards" class="experiment-cards"></div>
+        <section class="panel exploration-scope"><h2>What this view does / 当前用途</h2><p>Independent RD and VBIAS sweeps are not a joint two-variable optimisation. Saved Grid ranking is a separate module. The page reads saved results and does not run SPICE or recompute Pareto fronts.<br>独立扫描每次只变一个参数；Grid 排名独立保留。本页不运行优化、仿真或重算前沿。</p><p>Fixed Level-1 NMOS teaching model, ideal gate drive and recorded external capacitance assumptions. Illustrative bandwidths are not real-device predictions.<br>固定教学模型、理想栅极驱动与已记录外接电容；不预测真实芯片性能。</p><p class="pending-entry">Random multi-candidate integration / Random 多候选集成：PENDING / 尚未实现。The accepted single-candidate exporter remains available / 原单候选工具保留。</p></section>
+      </section>
+      <section id="explorationView" hidden aria-labelledby="explorationTitle">
+        <header class="analysis-heading"><div><p class="eyebrow">PHASE 2A · SAVED INDEPENDENT SWEEPS</p><h1 id="explorationTitle">Parameter Exploration / 参数探索</h1><p id="scanExperiment"></p></div></header>
+        <div class="exploration-controls panel">
+          <label>Experiment / 实验<select id="experimentSelect"></select></label>
+          <label>Variable / 扫描变量<select id="sweepSelect"><option value="RD">RD / 漏极电阻</option><option value="VBIAS">VBIAS / 栅极偏置</option></select></label>
+          <label>Saved point / 保存点<select id="pointSelect"></select></label>
+        </div>
+        <p id="scanScope" class="scope-note"></p>
+        <section class="panel" aria-labelledby="sweepPlotsTitle"><h2 id="sweepPlotsTitle">Saved parameter responses / 参数扫描曲线</h2><p id="sweepDefinition"></p><p class="scan-legend">● Source valid / 原记录有效　◆ DC rejected; diagnostic AC / 工作区拒绝，AC 仅诊断</p><p>Signed gain is Re(Av) at the saved reference frequency. Lines join adjacent valid saved points only; missing values and rejected points break the line. No interpolation or ranking is performed.<br>有符号增益为保存参考频率处的复增益实部；缺失与拒绝点处断线，不插值或重新排名。</p>
+          <div class="scan-plots"><div class="scan-plot-scroll" tabindex="0" role="region" aria-label="Gain sweep; horizontal scrolling"><svg id="scanGainPlot" viewBox="0 0 640 360" role="group" aria-label="Signed gain versus sweep parameter"></svg></div><div class="scan-plot-scroll" tabindex="0" role="region" aria-label="Bandwidth sweep; horizontal scrolling"><svg id="scanBandwidthPlot" viewBox="0 0 640 360" role="group" aria-label="Bandwidth versus sweep parameter"></svg></div><div class="scan-plot-scroll" tabindex="0" role="region" aria-label="Power sweep; horizontal scrolling"><svg id="scanPowerPlot" viewBox="0 0 640 360" role="group" aria-label="DC power versus sweep parameter"></svg></div></div>
+          <p id="scanPlotAvailability" aria-live="polite"></p>
+        </section>
+        <section id="scanSelection" class="panel" aria-labelledby="scanSelectionTitle"><h2 id="scanSelectionTitle">Selected point / 当前设计点</h2><p id="scanIdentity" aria-live="polite"></p><dl id="scanMetrics" class="scan-readings"></dl><p id="scanStatus"></p><p id="scanRankingScope"></p><ul id="scanReasons"></ul><div class="scan-actions"><a id="openPointAnalysis" class="scan-primary">Open Circuit / DC / Bode / Evidence ↗</a><button id="pinPoint" type="button">Pin for comparison / 加入对照</button></div><p id="scanAnalysisUnavailable" hidden>Checked netlist unavailable; no default circuit is substituted / 缺少已核对网表，不以默认电路替代。</p></section>
+        <section class="panel"><h2>Saved points / 保存记录</h2><p id="scanTableCount"></p><div class="scan-table-scroll" tabindex="0" role="region" aria-label="Sweep results table; scroll horizontally"><table><thead><tr><th>Point</th><th>RD / kΩ</th><th>VBIAS / V</th><th>Region</th><th>Signed Re(Av) / V/V</th><th>Gain / dB</th><th>Bandwidth / MHz</th><th>DC Power / mW</th><th>Source status</th><th>Analysis</th></tr></thead><tbody id="scanTable"></tbody></table></div></section>
+        <section class="panel"><div class="comparison-heading"><h2>Two-point comparison / 双点对照</h2><button id="clearComparison" type="button">Clear / 清空</button></div><p>Pin up to two points in this experiment. This is a saved-value comparison, not a new optimisation or a cross-capacitance ranking.<br>最多对照同一实验内两点；切换实验会清空，不进行跨电容配置排名。</p><p id="comparisonNotice" aria-live="polite"></p><div class="scan-table-scroll"><table id="scanComparison"></table></div></section>
+        <section class="panel exploration-scope"><h2>Source & evidence / 来源与证据</h2><p id="scanAuthority"></p><div id="scanEvidence"></div><p>Links refer to original local records, not public copies. Scan-variable metadata comes from the saved summary; engineering quantities come through the WP1 read-only Adapter.<br>链接依赖本地原件；扫描变量来自保存的 summary，工程数值经 WP1 只读适配，不补齐历史信息。</p></section>
+      </section>
+      <p id="explorationRouteError" hidden role="alert"></p>
+      <footer class="analysis-footer">AnalogOpt · Saved engineering evidence · No simulation, candidate evaluation or ranking.</footer>
+    </main>
+  </div>
+  <script id="explorationData" type="application/json" translate="no">__DATA__</script>
+  <script>if(document.documentElement.dataset.explorationBuild==='ready'){__EXPLORATION_APP__}</script>
+</body>
+</html>

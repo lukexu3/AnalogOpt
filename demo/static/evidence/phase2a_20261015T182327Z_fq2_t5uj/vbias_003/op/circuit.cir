@@ -1,0 +1,14 @@
+AnalogOpt Phase 1A: generic NMOS common-source DC operating point
+.param VDD=5 VBIAS=1.5 RD=2000 VTO=1 KP=0.001 LAMBDA=0.02 W=10e-6 L=10e-6
+VDD supply 0 DC {VDD}
+VGATE g 0 DC {VBIAS}
+RD supply d {RD}
+M1 d g s s NMOS_GENERIC W={W} L={L}
+* Zero-volt source labels the grounded source node and senses source current.
+VSOURCE s 0 DC 0
+* LTspice built-in generic long-channel NMOS; not a vendor/PDK device model.
+.model NMOS_GENERIC NMOS (LEVEL=1 VTO={VTO} KP={KP} LAMBDA={LAMBDA} GAMMA=0)
+.temp 27
+* Optional fixed external capacitances; values are not inferred from a fabrication process.
+.op
+.end

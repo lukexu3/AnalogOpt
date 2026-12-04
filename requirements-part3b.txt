@@ -1,0 +1,4 @@
+# Part 3B Random Search infrastructure uses only the Python standard library.
+# Validated interpreter for this release: CPython 3.14.7, Windows x64.
+# No third-party packages; no GP, acquisition-function or MOBO dependencies.
+# Recreate isolation without pip: python -m venv --without-pip .tools/part3b-python

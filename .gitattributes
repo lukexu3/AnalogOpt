@@ -1,0 +1,10 @@
+/circuits/** -text -filter -ident -working-tree-encoding
+/scripts/** -text -filter -ident -working-tree-encoding
+/tests/** -text -filter -ident -working-tree-encoding
+/ui/** -text -filter -ident -working-tree-encoding
+/demo/static/** -text -filter -ident -working-tree-encoding
+/docs/** -text -filter -ident -working-tree-encoding
+/README.md -text -filter -ident -working-tree-encoding
+/requirements*.txt -text -filter -ident -working-tree-encoding
+/.gitignore -text -filter -ident -working-tree-encoding
+/.gitattributes -text -filter -ident -working-tree-encoding

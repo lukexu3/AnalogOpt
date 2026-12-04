@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-viewer="__BUILD_STATE__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AnalogOpt · 实验工作台</title>
+  <style>
+    html:not([data-viewer="ready"]) body > :not(.template-warning){display:none!important}
+    .template-warning{max-width:650px;margin:12vh auto;padding:32px;font:16px/1.9 "Segoe UI","Microsoft YaHei",sans-serif;color:#34465a;border:1px solid #dde4eb;border-radius:5px}
+    .template-warning a{color:#245c93}
+    html[data-viewer="ready"] .template-warning{display:none}
+  </style>
+  <style>__STYLES__</style>
+</head>
+<body>
+  <div class="template-warning"><h1>这是源码模板，不是生成后的工作台。</h1><p>请从 <a href="../demo/index.html">AnalogOpt 演示入口</a> 打开页面。此文件需要经过生成脚本填入样式和真实结果，不能直接作为结果页面使用。</p></div>
+  <aside class="rail">
+    <a class="brand" href="#workspace" aria-label="AnalogOpt 实验工作台">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20h5l4-12 8 20 4-12h5"/></svg>
+      <span>Analog<span class="brand-light">Opt</span><small>RESEARCH WORKSPACE</small></span>
+    </a>
+    <div class="rail-label">项目导航</div>
+    <nav aria-label="页面导航">
+      <a class="nav-item active" href="#workspace"><span>01</span>实验概览</a>
+      <a class="nav-item" href="#response"><span>02</span>频率响应</a>
+      <a class="nav-item" href="#measurements"><span>03</span>测量记录</a>
+    </nav>
+    <div class="rail-project"><span class="rail-label">CURRENT PROJECT</span><strong>NMOS 共源放大器</strong><p>Level-1 · 固定拓扑</p></div>
+    <div class="stages"><div class="rail-label">研究进度</div><p><i class="done"></i>Phase 0 — 仿真管线</p><p><i class="done"></i>Phase 1 — DC / AC</p><p class="stage-current"><i></i>Phase 2A — 参数扫描</p><p class="stage-next"><i></i>Phase 2B — 结果独立存档 / Separate archive</p></div>
+    <div class="rail-footer"><span class="local-dot"></span>本地数据 · 离线浏览<br><small>不连接服务器，不触发仿真</small></div>
+  </aside>
+  <div class="page">
+    <header class="topbar"><div><span class="muted">AnalogOpt</span><span class="slash">/</span>实验工作台</div><div class="top-status"><span class="local-dot"></span>LTspice 实测记录 <span class="top-tag">PHASE 2A</span></div></header>
+    <main>
+      <section id="workspace" class="overview">
+        <div class="intro"><div><div class="eyebrow">COMMON-SOURCE AMPLIFIER <span> / </span> NMOS</div><h1>工作点工程验证 / Engineering View<span class="title-dot">.</span></h1><p class="intro-note">核对网表、工作区判据与原始测量。 Inspect netlists, operating regions and original measurements; no new simulation.</p></div><button id="assumptionsButton" class="text-button" type="button">模型与假设 <span aria-hidden="true">↗</span></button></div>
+        <div class="context-bar"><div class="scenario-field"><label for="scenario">电容配置</label><select id="scenario"><option value="illustrative">假设寄生电容 · 各 1 pF</option><option value="zero">零外接电容 · 基准对照</option></select></div><div class="context-stats"><span><b id="countValid">—</b> 有效点</span><span><b id="countInvalid">—</b> 拒绝点</span><span class="record-date">2026.10.15 / 实验记录</span></div></div>
+        <div class="selection-heading"><div class="point-title">当前工作点 <strong id="pointName">—</strong></div><span id="regionBadge" class="badge">—</span></div>
+        <div class="metrics" aria-live="polite">
+          <article class="metric"><div class="metric-label">电压增益 <span>LOW-FREQUENCY</span></div><div class="metric-value notranslate" translate="no"><span id="gainValue">—</span><small>V/V</small></div><div id="gainNote" class="metric-note">—</div></article>
+          <article class="metric"><div class="metric-label">上限截止频率 <span>−3 dB</span></div><div class="metric-value notranslate" translate="no"><span id="bandValue">—</span><small id="bandUnit">MHz</small></div><div id="bandNote" class="metric-note">—</div></article>
+          <article class="metric"><div class="metric-label">直流供电功耗 <span>SUPPLY POWER</span></div><div class="metric-value notranslate" translate="no"><span id="powerValue">—</span><small>mW</small></div><div class="metric-note">由 −VDD × I(VDD) 提取</div></article>
+          <article class="metric"><div class="metric-label">饱和区裕量 <span>DC MARGIN</span></div><div class="metric-value notranslate" translate="no"><span id="marginValue">—</span><small>V</small></div><div id="marginNote" class="metric-note">—</div></article>
+        </div>
+        <div id="diagnosticNote" class="diagnostic-note" hidden></div>
+        <div class="workspace-grid">
+          <section class="panel sweep-panel"><div class="panel-head"><div><div class="eyebrow">01 / PARAMETER SWEEP</div><h2>一次只改变一个参数 / One-variable sweep</h2></div><div class="segmented" role="group" aria-label="选择扫描变量"><button type="button" data-sweep="RD" class="selected" aria-pressed="true">R<sub>D</sub></button><button type="button" data-sweep="VBIAS" aria-pressed="false">V<sub>BIAS</sub></button></div></div>
+            <div class="chart-toolbar"><div class="metric-tabs" role="group" aria-label="扫描图指标"><button type="button" data-metric="gain" class="selected" aria-pressed="true">增益</button><button type="button" data-metric="bandwidth" aria-pressed="false">带宽</button><button type="button" data-metric="power" aria-pressed="false">功耗</button></div><span id="fixedParameter" class="tiny muted">—</span></div>
+            <div id="sweepChart" class="sweep-chart notranslate" translate="no"></div>
+            <div class="chart-bottom"><div class="legend"><span><i class="legend-dot"></i>有效设计</span><span><i class="legend-cross">×</i>拒绝点</span><span><i class="legend-outline"></i>未检出</span></div><span class="tiny muted">点击 × 查看拒绝原因；也可在下方表格中选择</span></div>
+            <section id="rejectionDetails" class="rejection-details" hidden aria-labelledby="rejectionTitle" aria-live="polite">
+              <div class="eyebrow">REJECTED DESIGN / EVIDENCE</div><h3 id="rejectionTitle">被拒绝设计点详情</h3>
+              <p id="rejectionPoint" class="notranslate" translate="no"></p>
+              <p id="rejectionReason"></p><div id="rejectionValues" class="rejection-values notranslate" translate="no"></div>
+              <div id="rejectionCriteria" class="rejection-criteria notranslate" translate="no"></div>
+              <p id="rejectionThreshold"></p><p id="rejectionRecordedReason"></p>
+              <div class="source-links"><a id="rejectionRawLink">原始 DC RAW ↗</a><a id="rejectionJsonLink">结果 JSON ↗</a><a id="rejectionNetlistLink">实际 DC 网表 ↗</a><a href="#engineeringState">完整工作点与电路 ↓</a></div>
+            </section>
+            <div id="comparison" class="comparison">—</div>
+          </section>
+
+        </div>
+      </section>
+        <section class="panel engineering-state" id="engineeringState" aria-live="polite">
+          <div class="panel-head"><div><div class="eyebrow">OPERATING POINT / MODEL QUANTITIES</div><h2>工作点与器件量 / Operating point</h2></div><span class="tiny muted">逐点从实际 raw 与模型核对</span></div>
+          <div class="engineering-groups"><div><h3>DC operating point <small>LTspice 直接输出 / Direct simulator output</small></h3><div id="dcGrid" class="quantity-grid notranslate" translate="no"></div></div><div><h3>MOSFET quantities <small>电压差、模型参数与推导量 / Derived quantities and model inputs</small></h3><div id="mosGrid" class="quantity-grid notranslate" translate="no"></div></div></div>
+          <div class="engineering-proof"><div><span class="tiny muted">REGION / 工作区</span><strong id="engineeringRegion"></strong><p id="physicalReason"></p></div><div class="condition-list notranslate" translate="no"><div id="thresholdCondition"></div><div id="drainCondition"></div></div></div>
+          <p id="thresholdOrigin" class="threshold-origin"></p>
+        </section>
+        <section class="panel engineering-circuit">
+          <div class="panel-head"><div><div class="eyebrow">CIRCUIT VIEW / NETLIST-VERIFIED</div><h2>实际电路与器件连接 / Circuit connections</h2></div><span id="topologyStatus" class="tiny muted">—</span></div>
+          <div class="engineering-circuit-body"><div><svg id="circuit" class="circuit notranslate" translate="no" viewBox="0 0 720 490" role="img" aria-label="来自所选仿真网表的完整固定拓扑"></svg><div class="circuit-foot"><span id="capLabel"></span><p>显示全部实际器件；未接入的电容不绘制。所有 0 节点相连，B 与 S 短接在 s 节点。 All actual devices are shown; disabled capacitors are omitted. All 0 nodes are common; body and source are tied at s.</p></div></div><div class="component-box"><h3>器件 / 节点 / 参数<br><small>Devices / Nodes / Parameters</small></h3><div id="componentList" translate="yes"></div><p id="circuitModel" class="tiny muted"></p></div></div>
+          <details class="netlist-details"><summary>核对实际 SPICE 网表、文件来源与 SHA-256 / Inspect netlists and provenance</summary><div id="netlistHashes" class="source-path"></div><h3>DC .op</h3><pre id="opNetlist" class="notranslate" translate="no"></pre><h3>AC .ac</h3><pre id="acNetlist" class="notranslate" translate="no"></pre></details>
+        </section>
+      <section id="response" class="response-section panel"><div class="panel-head"><div><div class="eyebrow">03 / SMALL-SIGNAL RESPONSE</div><h2>频率响应 / Frequency response</h2></div><span id="responseNote" class="tiny muted">—</span></div><div class="bode-legend"><span><i class="line-key"></i>增益 / dB</span><span><i class="line-key phase"></i>相位 / °</span><span id="cutoffLabel" class="cutoff-label">—</span></div><div id="bodeChart" class="bode-chart notranslate" translate="no"></div><div class="response-foot"><span>H(f) = V(d) / V(g)</span><span>1 Hz → 10 GHz · 理想栅极驱动 · 小信号分析</span></div></section>
+      <section id="measurements" class="panel data-section"><div class="panel-head"><div><div class="eyebrow">04 / MEASUREMENT RECORDS</div><h2>每个结果，都有原始记录 / Measurement records</h2></div><a id="csvLink" class="text-button" href="#">打开当前 CSV <span aria-hidden="true">↗</span></a></div><div class="table-scroll"><table><thead><tr><th>RD / kΩ</th><th>VBIAS / V</th><th>增益 / V/V</th><th>增益 / dB</th><th>截止 / MHz</th><th>功耗 / mW</th><th>工作区</th></tr></thead><tbody id="records"></tbody></table></div><div class="record-details"><div id="dcValues" class="dc-values">—</div><div class="source-links"><a id="dcRawLink" href="#">原始 DC ↗</a><a id="rawLink" href="#">原始 AC ↗</a><a id="acNetlistLink" href="#">AC 网表 ↗</a><a id="netlistLink" href="#">DC 网表 ↗</a><a id="jsonLink" href="#">结果 JSON ↗</a><a id="logLink" href="#">运行日志 ↗</a></div></div><div class="source-path" id="sourcePath">—</div></section>
+      <footer class="page-footer"><p><span class="footer-mark">AO</span>工程结果可追溯，模型边界需保留。</p><span>假设电容不代表真实工艺 · 当前页面仅浏览已有记录</span></footer>
+    </main>
+  </div>
+  <dialog id="assumptions"><div class="dialog-head"><div><div class="eyebrow">MODEL NOTES</div><h2>我们在测量什么</h2></div><button id="closeDialog" class="icon-button" type="button" aria-label="关闭">×</button></div><p>本页面直接展示已保存的 LTspice DC / AC 结果，不运行新仿真、不估算未测量工作点。</p><dl><dt>晶体管</dt><dd>通用 NMOS · LEVEL=1 · W=L=10 μm · 27 °C</dd><dt>模型设定</dt><dd>VTO=1 V，KP=0.001 A/V²，λ=0.02 V⁻¹，GAMMA=0。VTO 是输入参数，不是测量值。</dd><dt>电容来源</dt><dd id="provenance">—</dd><dt>带宽定义</dt><dd>首个低频参考点减去 3.0 dB 的首次向下交点；第一频率十倍区间须通过平坦度检查。未发现交点则保持为空。</dd><dt>适用范围</dt><dd>理想栅极源，固定外接电容。结果不用于预测真实工艺带宽、噪声、失真或大信号摆幅。</dd></dl><p class="dialog-last">本页为 Phase 2A 已有扫描结果；Phase 2B 结果单独存档，未接入本页。 This page shows retained Phase 2A sweeps; Phase 2B results are archived separately. Selecting a point does not run a simulation.</p></dialog>
+  <script id="workbenchData" type="application/json" translate="no">__DATA__</script>
+  <script>if(document.documentElement.dataset.viewer === 'ready'){__APP__}</script>
+</body>
+</html>

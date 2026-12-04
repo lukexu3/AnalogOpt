@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en" data-analysis-build="__BUILD_STATE__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AnalogOpt Workbench · Saved Circuit Analysis</title>
+  <style>__STYLES__</style>
+  <style>__ANALYSIS_STYLES__</style>
+  <!-- TEMPLATE_ONLY_START -->
+  <style>
+    body{margin:0;background:#eef2f6;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;color:#203345}
+    .analysis-rail,.analysis-page{display:none!important}
+    .source-template-warning{max-width:850px;margin:8vh auto;padding:32px;background:#fff;border:1px solid #cad5df;border-top:4px solid #ae3340;border-radius:6px}
+    .source-template-warning h1{font-size:28px;line-height:1.3}.source-template-warning pre{padding:16px;background:#edf2f6;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+    .source-template-warning strong{color:#98313b}.source-template-warning p{margin:16px 0}
+    @media(max-width:600px){.source-template-warning{margin:20px;padding:20px}}
+  </style>
+  <!-- TEMPLATE_ONLY_END -->
+</head>
+<body class="analysis-workbench">
+  <!-- TEMPLATE_ONLY_START -->
+  <section id="sourceTemplateWarning" class="source-template-warning" role="alert" aria-labelledby="sourceTemplateTitle">
+    <strong>SOURCE TEMPLATE · NOT A RUNNING WORKBENCH</strong>
+    <h1 id="sourceTemplateTitle">源码模板，不是最终 Workbench</h1>
+    <p>You opened <code>ui/analysis_workbench.template.html</code>. This source file has not been built: styles, data and scripts have not been inserted. The working interface is intentionally hidden.</p>
+    <p lang="zh">你打开的是源码模板，不是样式丢失的成品页面。请在项目根目录的 PowerShell 中运行：</p>
+    <pre><code>&amp; '.\.tools\part3b-python\Scripts\python.exe' -B scripts\build_analysis_workbench.py</code></pre>
+    <p>Open the generated <code>index.html</code> in Edge or Chrome using the printed <code>file:///</code> address. This command reads existing saved data; it does not launch LTspice.</p>
+    <p lang="zh">将命令打印的地址粘贴到浏览器。成品位于新的 <code>outputs/analysis_workbench_…/index.html</code>；不要再次打开此模板。构建需要本地历史实验数据。</p>
+  </section>
+  <!-- TEMPLATE_ONLY_END -->
+  <aside class="analysis-rail" aria-label="Workbench navigation">
+    <a class="analysis-brand" href="#home"><span class="brand-name">Analog<span>Opt</span></span><small>ENGINEERING WORKBENCH</small></a>
+    <p class="eyebrow">WORKSPACE / 工作区</p>
+    <nav>
+      <a id="homeNav" href="#home">01 <span>Home / 首页</span></a>
+      <a id="analysisNav" href="#analysis">02 <span>Circuit Analysis / 电路分析</span></a>
+      <button disabled aria-disabled="true">03 Phase 2A Sweeps <small>Not integrated / 未集成</small></button>
+      <button disabled aria-disabled="true">04 Phase 2B Grid <small>Not integrated / 未集成</small></button>
+      <button disabled aria-disabled="true">05 Random Comparison <small>Not integrated / 未集成</small></button>
+    </nav>
+    <div class="rail-scope"><span class="rail-scope-tag">LOCAL WORKSPACE</span><p>SPICE-Native,<br>Evidence-Linked.</p><small>Saved evidence. Controlled tools.<br>保存工程证据，保留工程语义。</small></div>
+  </aside>
+  <div class="analysis-page">
+    <header class="analysis-topbar"><span id="breadcrumb">Workbench / Home</span><span class="offline-label">OFFLINE <span aria-hidden="true">/</span> READ ONLY</span></header>
+    <main class="analysis-main">
+      <noscript>Enable local JavaScript to navigate and inspect the saved AC curves. No network is required.</noscript>
+      <section id="homeView" aria-labelledby="homeTitle">
+        <header id="homeIdentity" class="home-intro">
+          <p class="eyebrow">ANALOG &amp; MIXED-SIGNAL / ENGINEERING RESEARCH</p>
+          <h1 id="homeTitle">AnalogOpt<br><span>Engineering Workbench</span></h1>
+          <p class="home-subtitle">An engineering research environment for analog circuit analysis, simulation evidence and multi-objective optimisation.</p>
+          <p lang="zh" class="home-translation">面向模拟电路工程与研究：读懂电路、检查仿真结果，并追溯每一项工程结论。</p>
+        </header>
+        <section id="homeWorkspace" class="workspace-overview" aria-labelledby="workspaceTitle">
+          <div><h2 id="workspaceTitle">Current workspace <span>/ 当前工作区</span></h2><p id="homeWorkspaceIdentity"></p></div>
+          <span class="status-label status-available">Available / 可用</span>
+        </section>
+        <a id="openAnalysis" class="analysis-entry" href="#analysis" aria-labelledby="entryTitle" aria-describedby="entryDescription">
+          <div class="entry-heading"><div><p class="eyebrow">PRIMARY ENGINEERING ENTRY / 分析入口</p><h2 id="entryTitle">Circuit Analysis <span>/ 电路分析</span></h2></div><span class="entry-arrow" aria-hidden="true">↗</span></div>
+          <p id="entryDescription">Inspect one saved NMOS common-source design, from circuit connections to traceable measurements.<br><span lang="zh">查看真实历史候选的连接、工作点、完整频响与证据。</span></p>
+          <ol class="entry-flow" aria-label="Available analysis workflow"><li>CSA Circuit</li><li>DC Operating Point</li><li>AC Response</li><li>Performance</li><li>Evidence</li></ol>
+          <div class="entry-context"><span id="homeCandidate"></span><span><b id="homeSamples">—</b> saved AC samples / 保存采样</span></div>
+        </a>
+        <section id="homeCapabilities" class="home-section" aria-labelledby="capabilitiesTitle">
+          <div class="home-section-heading"><h2 id="capabilitiesTitle">Implemented capabilities <span>/ 已实现能力</span></h2><span class="section-tag">CURRENT SINGLE-CANDIDATE VIEW</span></div>
+          <div class="capability-grid">
+            <article><span class="capability-index">01</span><h3>Circuit Analysis</h3><p>Netlist-checked topology and inputs.<br><span lang="zh">已对照网表的拓扑与参数。</span></p></article>
+            <article><span class="capability-index">02</span><h3>DC Operating Point</h3><p>Bias, device quantities and region.<br><span lang="zh">偏置、器件量与工作区。</span></p></article>
+            <article><span class="capability-index">03</span><h3>AC Frequency Response</h3><p>Full saved gain and phase curves.<br><span lang="zh">完整保存的增益与相位曲线。</span></p></article>
+            <article><span class="capability-index">04</span><h3>Performance Evaluation</h3><p>Gain, bandwidth, power and feasibility.<br><span lang="zh">增益、带宽、功耗及可行性。</span></p></article>
+            <article><span class="capability-index">05</span><h3>Evidence Traceability</h3><p>Stable identities and local originals.<br><span lang="zh">稳定身份与本地原始证据。</span></p></article>
+          </div>
+        </section>
+        <section id="homeDevelopment" class="home-section" aria-labelledby="developmentTitle">
+          <div class="home-section-heading"><h2 id="developmentTitle">Development scope <span>/ 开发与集成状态</span></h2><span class="section-tag">CAPABILITY ≠ INTEGRATION</span></div>
+          <div class="development-grid">
+            <article class="development-card"><span class="status-label status-available">Implemented / 已实现</span><h3>Single-candidate analysis</h3><p>Use the Circuit Analysis entry above. Circuit, DC, AC, performance and evidence are connected.</p><p lang="zh">当前可操作的单候选分析流程；不代表最终验收。</p></article>
+            <article class="development-card"><span class="status-label status-pending">Available but not integrated</span><h3>Historical exploration / 历史探索</h3><ul><li>Phase 2A Sweeps</li><li>Phase 2B Grid</li><li>Random multi-candidate records</li></ul><p lang="zh">已有历史实验或相关能力；当前工作台尚未集成。Random 多候选比较页面尚未实现，禁用入口不可用。</p></article>
+            <article class="development-card"><span class="status-label status-future">Future Research / 未来研究</span><h3>Adaptive optimisation</h3><ul><li>Bayesian Optimisation</li><li>Multi-Objective BO / MOBO</li><li>Broader experiment management</li></ul><p lang="zh">未来研究方向，不是已实现功能，也不从本页启动。</p></article>
+          </div>
+        </section>
+        <section id="homeDataBoundary" class="data-boundary" aria-labelledby="dataBoundaryTitle">
+          <div><p class="eyebrow">DATA INTEGRITY / 数据边界</p><h2 id="dataBoundaryTitle">Local saved-data view <span>/ 本地历史数据视图</span></h2><p>Offline. Read-only. Does not launch simulations. Does not run optimisation.<br><span lang="zh">浏览不修改历史实验，不启动仿真，不执行优化。数据通过 WP1 只读适配器加载。</span></p></div>
+          <p class="boundary-detail">Teaching model + hypothetical capacitances.<br>Not real-device validation or a public demo dataset.<br><span lang="zh">教学模型与假设电容，不是实物器件验证。</span></p>
+        </section>
+      </section>
+      <section id="analysisView" hidden aria-labelledby="analysisTitle">
+        <header class="analysis-heading"><div><p class="eyebrow">SAVED RANDOM CANDIDATE / 历史候选</p><h1 id="analysisTitle">Circuit Analysis</h1><p id="candidateIdentity"></p></div><span id="regionBadge" class="badge"></span></header>
+        <p id="analysisWarning" class="scope-note"></p>
+        <nav id="analysisSections" class="section-links" aria-label="Candidate sections"><a data-section="circuit" href="#analysis/circuit">Circuit</a><a data-section="dc" href="#analysis/dc">DC Operating Point</a><a data-section="bode" href="#analysis/bode">Bode Response</a><a data-section="performance" href="#analysis/performance">Performance</a><a data-section="evidence" href="#analysis/evidence">Evidence</a></nav>
+        <section id="circuitSection" class="panel">
+          <div class="panel-head"><div><p class="eyebrow">RECORDED NETLIST / 保存的网表</p><h2>NMOS Common-Source Amplifier</h2></div><span class="section-tag">CSA · LEVEL 1</span></div>
+          <div class="circuit-canvas" tabindex="0" role="region" aria-label="Circuit diagram; scroll horizontally on narrow screens"><svg id="circuit" class="circuit analysis-circuit notranslate" translate="no" viewBox="0 0 720 490" role="img" aria-label="Saved candidate NMOS common-source circuit"></svg></div>
+          <p class="section-copy">M1: D/G/S/B = d/g/s/s. All 0 nodes connect. VSOURCE is the saved 0 V current sensor. Narrow screens: scroll the diagram horizontally.<br>图为保存网表的示意布局，不是 LTspice ASC；窄屏可横向滚动。标签重新排版，连线不变。</p>
+          <div class="parameter-groups">
+            <section class="parameter-group"><h3>Supply <span>/ 电源</span></h3><table><tbody id="supplyParameters"></tbody></table></section>
+            <section class="parameter-group"><h3>Bias <span>/ 偏置</span></h3><table><tbody id="biasParameters"></tbody></table><p>VGATE: g → 0. Ideal saved gate voltage source.<br>保留理想栅极电压源。</p></section>
+            <section class="parameter-group"><h3>MOSFET <span>/ 器件与模型</span></h3><table><tbody id="mosfetParameters"></tbody></table><p id="modelNote"></p></section>
+            <section class="parameter-group"><h3>External Components <span>/ 外接元件</span></h3><table><tbody id="externalParameters"></tbody></table><p id="capacitorNote"></p></section>
+          </div>
+          <details class="connection-details"><summary>Saved devices & connections / 保存的器件与连接</summary><table><tbody id="inputTable"></tbody></table></details>
+        </section>
+        <section id="dcSection" class="panel">
+          <div class="panel-head"><div><p class="eyebrow">DC OPERATING POINT</p><h2>Bias & operating region / 偏置与工作区</h2></div></div>
+          <div class="dc-tables">
+            <section><h3>A · Direct measurements <span>/ 直接测量</span></h3><table><thead><tr><th>Quantity</th><th>Saved value</th><th>Origin</th></tr></thead><tbody id="dcTable"></tbody></table></section>
+            <section><h3>B · Derived quantities <span>/ 派生量</span></h3><table><thead><tr><th>Quantity</th><th>Saved value</th><th>Method</th></tr></thead><tbody id="dcDerivedTable"></tbody></table></section>
+          </div>
+          <section class="region-explanation"><div><h3>C · Operating region <span>/ 工作区</span></h3><p id="regionExplanation"></p><p id="regionNumbers" class="mono"></p></div><div class="region-margin"><span>Saved saturation margin / 保存的饱和裕量</span><strong id="dcMargin"></strong><p>VDS − VOV. A positive margin alone does not exclude Cutoff.<br>正裕量本身不能排除截止。</p></div><p class="region-scope">VT is model-derived from VTO under this Level-1, body-tied benchmark. VGS, VDS and VOV are derived, not direct RAW measurements.<br>模型阈值与电压差分别注明来源；判据仅适用于当前正向偏置教学模型。</p></section>
+        </section>
+        <section id="bodeSection" class="panel">
+          <div class="panel-head"><div><p class="eyebrow">FULL SMALL-SIGNAL RESPONSE</p><h2>Bode response / 完整频率响应</h2></div><span id="responseCount" class="section-tag"></span></div>
+          <p id="responseDefinition" class="section-copy"></p>
+          <dl id="bandwidthSummary" class="bandwidth-summary"></dl>
+          <div class="bode-keys"><span class="key-reference">Saved reference</span><span class="key-threshold">Reference − 3.0 dB</span><span class="key-cutoff">Saved cutoff / historical bracket</span></div>
+          <p id="bodeHelp" class="section-copy">Move over either plot or use Left/Right, Home/End when a plot is focused. Both plots share one saved sample index. Narrow screens: scroll charts horizontally; the slider remains available.<br>两图共享同一真实采样点；支持鼠标、触屏点选、键盘及滑块。不插值生成游标读数。</p>
+          <div class="analysis-chart"><svg id="gainPlot" translate="no" class="notranslate" viewBox="0 0 1000 320" role="img" tabindex="0" aria-describedby="bodeHelp" aria-label="Saved gain in dB; arrow keys inspect saved samples"></svg></div>
+          <div class="analysis-chart"><svg id="phasePlot" translate="no" class="notranslate" viewBox="0 0 1000 320" role="img" tabindex="0" aria-describedby="bodeHelp" aria-label="Saved principal phase; arrow keys inspect saved samples"></svg></div>
+          <section class="sample-inspector" aria-label="Synchronised saved sample readout">
+            <div class="sample-control"><label for="sampleSelector">Saved sample / 保存采样</label><output id="sampleReadout" for="sampleSelector" translate="no" aria-live="polite"></output></div>
+            <input id="sampleSelector" type="range" min="0" max="0" value="0" step="1" aria-describedby="bodeHelp">
+            <dl class="cursor-values"><div><dt>Frequency / 频率</dt><dd id="cursorFrequency"></dd></div><div><dt>Gain / 增益</dt><dd id="cursorGain"></dd></div><div><dt>Magnitude / 幅值</dt><dd id="cursorMagnitude"></dd></div><div><dt>Phase / 相位</dt><dd id="cursorPhase"></dd></div></dl>
+          </section>
+          <p id="cutoffExplanation" class="section-copy"></p><p class="section-copy">Every plotted vertex is a saved sample. Missing dB/phase breaks the curve; zero gain is not replaced by a finite floor. Principal phase is not unwrapped.<br>按真实采样绘图；零增益的 dB/相位 null 不填零，曲线在不可绘制处断开。截止值沿用历史保存结果。</p>
+        </section>
+        <section id="performanceSection" class="panel">
+          <div class="panel-head"><div><p class="eyebrow">EXISTING OBJECTIVES / 既有目标</p><h2>Performance & feasibility / 性能与可行性</h2></div></div>
+          <div id="performanceCards" class="performance-cards"></div>
+          <div class="performance-statuses"><section><h3>Data Availability / 数据可用</h3><p id="availabilityStatus"></p></section><section><h3>Engineering Feasibility / 工程可行性</h3><p id="feasibilityStatus"></p></section><section><h3>Pareto Membership / 前沿成员</h3><p id="paretoStatus"></p></section></div>
+          <details class="connection-details"><summary>Saved validity, availability and scope / 保存的有效性、可用性与范围</summary><table><tbody id="statusTable"></tbody></table></details><p class="section-copy">Availability, engineering feasibility and Pareto membership are separate states. Membership is scoped only to the saved source experiment; no front is recomputed.<br>数据可用、工程可行与 Pareto 成员身份分别展示；不代表全局最优。</p>
+        </section>
+        <section id="evidenceSection" class="panel">
+          <div class="panel-head"><div><p class="eyebrow">PROVENANCE / 来源</p><h2>Evidence & verification scope / 证据与验证范围</h2></div></div>
+          <div class="evidence-overview"><div><p class="eyebrow">RECORDED HISTORICAL RESULT / 保存的历史结果</p><h3 id="evidenceCandidate"></h3><p id="evidenceOrigin"></p></div><div class="evidence-source-count"><span>Local source inventory / 本地来源</span><strong id="evidenceAvailability"></strong><p>Local-only originals / 仅本地原件</p></div></div>
+          <section class="verification-scope" aria-labelledby="verificationTitle"><h3 id="verificationTitle">What these records establish / 证据范围</h3><ul id="verificationScope"></ul></section>
+          <details class="evidence-trace"><summary>Engineering result → saved sources / 工程结果溯源</summary><p class="section-copy">References below are copied from the existing canonical quantities. Storage and upstream RAW are distinct; neither is a new physical validation.<br>保存位置与上游 RAW 分别标注，不代表本轮重新验证。</p><div id="resultTraceability"></div></details>
+          <div id="evidenceGroups" class="evidence-groups"></div>
+          <details class="evidence-technical"><summary>Experiment, execution & reference details / 实验、执行与引用详情</summary><dl id="identityDetails" class="identity-details"></dl></details>
+          <p class="section-copy">WP1 saved-record consistency only. RAW physical correctness is not independently revalidated here. Links open local originals, not public copies; original JSON may contain historical machine metadata.<br>本页不运行仿真或优化。缺失文件保留缺失状态，不用其他候选的文件替代。</p>
+        </section>
+      </section>
+      <footer class="analysis-footer">AnalogOpt · SPICE-Native, Evidence-Linked · Teaching-model evidence; hypothetical external capacitances, not fabrication-process predictions.<br>本地展示，不代表公开数据交付或 WP2/WP3 最终验收。</footer>
+    </main>
+  </div>
+  <script id="workbenchData" type="application/json" translate="no">__DATA__</script>
+  <script>if(document.documentElement.dataset.analysisBuild==='ready') { __ANALYSIS_APP__ }</script>
+  <script>if(document.documentElement.dataset.analysisBuild==='ready') { __APP__ }</script>
+</body>
+</html>

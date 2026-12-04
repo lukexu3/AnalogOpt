@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-grid-build="__GRID_BUILD_STATE__">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnalogOpt Workbench · Random Search Results</title>
+  <style>__STYLES__</style><style>__ANALYSIS_STYLES__</style><style>__GRID_STYLES__</style>
+  <!-- TEMPLATE_ONLY_START -->
+  <style>.analysis-rail,.analysis-page{display:none!important}.grid-template-warning{font:18px/1.7 sans-serif;max-width:800px;margin:10vh auto;padding:32px}</style>
+  <!-- TEMPLATE_ONLY_END -->
+</head>
+<body class="analysis-workbench grid-workbench">
+  <!-- TEMPLATE_ONLY_START -->
+  <section class="grid-template-warning" role="alert">SOURCE TEMPLATE / 源码模板。Generate the page with <code>python -B scripts/build_random_workbench.py</code>, then open the printed browser address. This file is not the generated Workbench.</section>
+  <!-- TEMPLATE_ONLY_END -->
+  <aside class="analysis-rail" aria-label="Workbench navigation">
+    <a class="analysis-brand" href="#home"><span class="brand-name">Analog<span>Opt</span></span><small>ENGINEERING WORKBENCH</small></a>
+    <p class="eyebrow">WORKSPACE / 工作区</p>
+    <nav><a id="experimentCatalogueNav" href="../../index.html#home">00 Experiments / 实验总览</a><a id="gridHomeNav" href="#home">01 Home / 首页</a><a id="gridResultsNav" href="#random">02 Random Results / 随机结果</a><a id="selectedAnalysisNav" hidden>03 Candidate Analysis / 候选分析</a></nav>
+    <div class="rail-scope"><span class="rail-scope-tag">SAVED RESULTS</span><p>SPICE-Native,<br>Evidence-Linked.</p><small>Local evidence, no new simulation.<br>本地历史结果，不启动仿真。</small></div>
+  </aside>
+  <div class="analysis-page">
+    <header class="analysis-topbar"><span id="gridBreadcrumb">Workbench / Home</span><span class="offline-label">OFFLINE / READ ONLY</span></header>
+    <main class="analysis-main">
+      <noscript>Enable local JavaScript to inspect the saved candidates. No network is needed.</noscript>
+      <section id="gridHomeView">
+        <header class="home-intro"><p class="eyebrow">SAVED MULTI-OBJECTIVE EXPERIMENT</p><h1>AnalogOpt<br><span>Engineering Workbench</span></h1><p>Explore the saved Random Search run.<br>查看真实保存的随机候选、工程约束与增益 / 带宽 / 功耗权衡。</p></header>
+        <a id="openGrid" class="analysis-entry" href="#random"><h2>Optimisation Results / 多目标优化结果 ↗</h2><p id="gridHomeSummary"></p><p>Compare candidates → select a point → inspect circuit, DC, full Bode response and original evidence.<br>比较候选 → 选择设计点 → 查看电路、工作点、频响和证据。</p></a>
+        <section class="panel grid-intro"><h2>Scope / 当前范围</h2><p>This page reads saved results. It does not execute Grid Search, Random Search, MOBO or SPICE. The existing single-Random-candidate builder remains available.<br>保留原单候选工作流；本页不运行优化或仿真，不代表已完成跨算法比较。</p><p>Fixed Level-1 teaching model and hypothetical external capacitances. These are not manufactured-device performance predictions.<br>固定教学模型与假设外接电容，不外推真实芯片性能。</p></section>
+      </section>
+      <section id="gridResultsView" hidden aria-labelledby="gridResultsTitle">
+        <header class="analysis-heading"><div><p class="eyebrow">SAVED RANDOM SEARCH</p><h1 id="gridResultsTitle">Optimisation Results / 优化结果</h1><p id="gridExperiment"></p></div></header>
+        <p id="gridWarning" class="scope-note"></p>
+        <div id="gridCounts" class="grid-counts"></div>
+        <section class="panel grid-comparison" aria-labelledby="comparisonTitle"><h2 id="comparisonTitle">Objective trade-offs / 三目标权衡</h2><p>All axes are linear. Only points with both displayed values available are plotted. No missing value is replaced by zero. Select a point or its table button; overlapping points remain individually selectable in the table.<br>坐标为线性轴；任一坐标缺失则不绘制该点。重叠点可在表格中分别选择，窄屏可在图内横向滚动。</p><div class="grid-legend"><span>● Saved Pareto / 保存前沿</span><span>○ Other feasible / 其它可行</span><span>◆ Excluded from ranking / 不可排名</span></div><div class="grid-plots"><div class="grid-plot-scroll" tabindex="0" role="region" aria-label="Gain and bandwidth plot; horizontal scrolling"><svg id="gainBandwidthPlot" viewBox="0 0 640 360" aria-label="Absolute gain versus bandwidth" role="group"></svg></div><div class="grid-plot-scroll" tabindex="0" role="region" aria-label="Gain and power plot; horizontal scrolling"><svg id="gainPowerPlot" viewBox="0 0 640 360" aria-label="Absolute gain versus power" role="group"></svg></div><div class="grid-plot-scroll" tabindex="0" role="region" aria-label="Bandwidth and power plot; horizontal scrolling"><svg id="bandwidthPowerPlot" viewBox="0 0 640 360" aria-label="Bandwidth versus power" role="group"></svg></div></div><p id="plotAvailability"></p></section>
+        <section id="selectionPanel" class="panel grid-selection" aria-labelledby="selectionTitle"><h2 id="selectionTitle">Selected candidate / 当前候选</h2><p id="selectionIdentity" aria-live="polite"></p><dl id="selectionMetrics" class="grid-readings"></dl><p id="selectionStatus"></p><ul id="selectionReasons"></ul><p id="selectionExecution"></p><a id="openCandidateAnalysis" class="grid-primary-link">Open Circuit / DC / Bode / Performance / Evidence ↗</a><p id="analysisUnavailable" hidden>Analysis unavailable: no checked saved netlist. No default circuit is substituted.<br>缺少已核对网表，不用默认电路替代。</p></section>
+        <section class="panel grid-table-panel" aria-labelledby="candidateTableTitle"><div class="grid-table-toolbar"><h2 id="candidateTableTitle">Saved candidates / 候选记录</h2><label>Show / 显示 <select id="candidateFilter"><option value="all">All / 全部</option><option value="pareto">Saved Pareto / 保存前沿</option><option value="feasible">Feasible / 三目标可行</option><option value="excluded">Excluded / 不可排名</option><option value="unknown">Unknown Pareto / 前沿未知</option><option value="status:valid">Valid</option><option value="status:invalid_region">DC rejected</option><option value="status:budget_exhausted">Budget exhausted</option><option value="status:simulation_failed">Simulation failed</option></select></label></div><p id="tableCount" aria-live="polite"></p><div class="grid-table-scroll" tabindex="0" role="region" aria-label="Candidate results table; scroll horizontally"><table><thead><tr><th>Candidate</th><th>RD / kΩ</th><th>VBIAS / V</th><th>Source status</th><th>Region</th><th>|Av| / V/V ↑</th><th>Signed Re(Av) / V/V</th><th>Gain / dB</th><th>Bandwidth / MHz ↑</th><th>Power / mW ↓</th><th>Feasible</th><th>Saved Pareto</th><th>Analysis</th></tr></thead><tbody id="candidateTable"></tbody></table></div></section>
+        <section class="panel grid-intro"><h2>Saved authority & evidence / 保存来源与证据</h2><p id="gridAuthority"></p><div id="gridEvidence"></div><p>Membership is scoped to this saved experiment. A non-dominated point is not a unique or globally optimal design. Available measurements and optimisation eligibility are separate.<br>前沿仅针对本实验；有测量值不等于可参与三目标排名。链接为本地原件，不是公开副本。</p></section>
+      </section>
+      <p id="gridRouteError" role="alert" hidden></p>
+      <footer class="analysis-footer">AnalogOpt · Read-only historical evidence · No ranking or simulation is run by this page.</footer>
+    </main>
+  </div>
+  <script id="gridData" type="application/json" translate="no">__DATA__</script>
+  <script>if(document.documentElement.dataset.gridBuild==='ready'){__GRID_APP__}</script>
+</body>
+</html>

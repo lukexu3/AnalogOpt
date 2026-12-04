@@ -1,0 +1,7 @@
+AnalogOpt Phase 0: 5 V DC source across a 1 kohm resistor
+V1 out 0 DC 5
+R1 out 0 1k
+.tran 1u 1m
+.meas tran node_voltage FIND V(out) AT=1m
+.meas tran resistor_current FIND I(R1) AT=1m
+.end

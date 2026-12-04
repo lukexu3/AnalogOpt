@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AnalogOpt · Circuit View</title>
+  <style>__STYLES__</style>
+  <style>
+    .single-view{max-width:1240px;margin:0 auto;padding:28px 24px 44px}
+    .single-view h1{font-size:26px;margin:8px 0 12px}.single-view p{line-height:1.7}
+    .single-view .view-note{padding:14px 18px;border:1px solid #ccd9e5;background:#f5f8fb;font-size:12px}
+    .single-view .view-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+    .single-view table{width:100%;white-space:normal}.single-view td,.single-view th{text-align:left!important}
+    .single-view .section-title{padding:18px 20px 8px}.single-view .section-note{padding:0 20px 16px;font-size:11px}
+    .single-view .evidence-list{padding:0 20px 16px;line-height:1.9;font-size:12px;overflow-wrap:anywhere}
+    .single-view footer{margin-top:24px;font-size:11px;color:#687c8d}
+    @media(max-width:760px){.single-view{padding:18px 12px}.single-view .view-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main class="single-view">
+  <header><div class="eyebrow">ANALOGOPT / OFFLINE CIRCUIT VIEW</div><h1 id="singleTitle">Circuit View / 电路视图</h1><p id="singleSource"></p></header>
+  <p id="singleTrust" class="view-note"></p>
+  <noscript>This view needs local JavaScript enabled; no network or simulation is required.</noscript>
+  <section class="panel engineering-circuit">
+    <div class="panel-head"><div><div class="eyebrow">DESIGN INPUTS / 设计输入</div><h2>NMOS Common-Source Amplifier</h2></div></div>
+    <div class="engineering-circuit-body">
+      <div><svg id="circuit" class="circuit notranslate" translate="no" viewBox="0 0 720 490" role="img" aria-label="Four-terminal NMOS common-source topology"></svg><div class="circuit-foot"><p>All 0 nodes are connected. M1 body and source share node s. VSOURCE is the 0 V current sensor.<br>所有 0 节点相连，M1 体端与源极相接；保留零伏电流检测源。</p></div></div>
+      <div class="component-box"><h3>Devices / Nodes / Inputs · 器件、节点与参数</h3><table><tbody id="singleDevices"></tbody></table><p id="singleModel"></p><p id="singleCaps"></p></div>
+    </div>
+  </section>
+  <div class="view-grid">
+    <section class="panel"><h2 class="section-title">Saved DC / 保存的直流测量</h2><table><tbody id="singleDC"></tbody></table><p class="section-note">VTO is a model input. Voltage differences and region quantities are program-derived, not direct RAW measurements.<br>VTO 为模型输入；电压差与工作区相关量为程序派生。</p></section>
+    <section class="panel"><h2 class="section-title">Saved AC & Power / 保存的性能测量</h2><table><tbody id="singleMetrics"></tbody></table><p id="singleMeasurementNote" class="section-note"></p></section>
+    <section class="panel"><h2 class="section-title">Status & Availability / 状态与可用性</h2><table><tbody id="singleStatus"></tbody></table><p id="singleReason" class="section-note"></p></section>
+    <section class="panel"><h2 class="section-title">Evidence / 证据文件</h2><table><tbody id="singleExecution"></tbody></table><div id="singleEvidence" class="evidence-list"></div></section>
+  </div>
+  <footer>Self-contained offline page; no simulation, ranking or RAW revalidation is performed. Evidence links require the original relative directory structure; moving this HTML alone preserves the view, not those links.<br>离线单页不运行仿真、不重新排名、不重新验收 RAW。单独移动 HTML 可保留页面；原始证据链接需要保持相对目录结构。</footer>
+</main>
+<script id="workbenchData" type="application/json" translate="no">__DATA__</script>
+<script>__APP__</script>
+</body>
+</html>

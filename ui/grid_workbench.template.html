@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-grid-build="__GRID_BUILD_STATE__">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnalogOpt Workbench · Grid Optimisation Results</title>
+  <style>__STYLES__</style><style>__ANALYSIS_STYLES__</style><style>__GRID_STYLES__</style>
+  <!-- TEMPLATE_ONLY_START -->
+  <style>.analysis-rail,.analysis-page{display:none!important}.grid-template-warning{font:18px/1.7 sans-serif;max-width:800px;margin:10vh auto;padding:32px}</style>
+  <!-- TEMPLATE_ONLY_END -->
+</head>
+<body class="analysis-workbench grid-workbench grid-results-presentation">
+  <!-- TEMPLATE_ONLY_START -->
+  <section class="grid-template-warning" role="alert">SOURCE TEMPLATE / 源码模板。Generate the page with <code>python -B scripts/build_grid_workbench.py</code>, then open the printed browser address. This file is not the generated Workbench.</section>
+  <!-- TEMPLATE_ONLY_END -->
+  <aside class="analysis-rail" aria-label="Workbench navigation">
+    <a class="analysis-brand" href="#home"><span class="brand-name">Analog<span>Opt</span></span><small>ENGINEERING WORKBENCH</small></a>
+    <p class="eyebrow">WORKSPACE / 工作区</p>
+    <nav><a id="gridHomeNav" href="#home">01 Home / 首页</a><a id="gridResultsNav" href="#grid">02 Grid Results / 网格优化</a><a id="selectedAnalysisNav" hidden>03 Candidate Analysis / 候选分析</a></nav>
+    <div class="rail-scope"><span class="rail-scope-tag">SAVED RESULTS</span><p>SPICE-Native,<br>Evidence-Linked.</p><small>Local evidence, no new simulation.<br>本地历史结果，不启动仿真。</small></div>
+  </aside>
+  <div class="analysis-page">
+    <header class="analysis-topbar"><span id="gridBreadcrumb">Workbench / Home</span><span class="offline-label">OFFLINE / READ ONLY</span></header>
+    <main class="analysis-main">
+      <noscript>Enable local JavaScript to inspect the saved candidates. No network is needed.</noscript>
+      <section id="gridHomeView">
+        <header class="home-intro"><p class="eyebrow">SAVED MULTI-OBJECTIVE EXPERIMENT</p><h1>AnalogOpt<br><span>Engineering Workbench</span></h1><p>Explore the saved Phase 2B NMOS common-source Grid experiment.<br>查看真实保存的网格候选、工程约束与增益 / 带宽 / 功耗权衡。</p></header>
+        <a id="openGrid" class="analysis-entry" href="#grid"><h2>Optimisation Results / 多目标优化结果 ↗</h2><p id="gridHomeSummary"></p><p>Compare candidates → select a point → inspect circuit, DC, full Bode response and original evidence.<br>比较候选 → 选择设计点 → 查看电路、工作点、频响和证据。</p></a>
+        <section class="panel grid-intro"><h2>Scope / 当前范围</h2><p>This page reads saved results. It does not execute Grid Search, Random Search, MOBO or SPICE. The existing single-Random-candidate builder remains available.<br>保留原单候选工作流；本页不运行优化或仿真，不代表已完成跨算法比较。</p><p>Fixed Level-1 teaching model and hypothetical external capacitances. These are not manufactured-device performance predictions.<br>固定教学模型与假设外接电容，不外推真实芯片性能。</p></section>
+      </section>
+<section id="gridResultsView" hidden aria-labelledby="gridResultsTitle">
+<header class="analysis-heading"><div><p class="eyebrow">PHASE 2B · SAVED GRID</p><h1 id="gridResultsTitle">Grid Results</h1><p class="grid-page-summary">Compare saved gain, bandwidth and power trade-offs, then inspect one candidate. 保存结果比较，不启动新仿真。</p><p id="gridExperiment"></p></div></header>
+<div id="gridCounts" class="grid-counts"></div>
+<section class="panel grid-comparison" aria-labelledby="comparisonTitle"><h2 id="comparisonTitle">Objective trade-offs</h2><p class="grid-objective-note">↑ Prefer larger gain and bandwidth. ↓ Prefer lower DC power. 图例按形状区分，圆环只表示当前选择。</p>
+<div class="grid-plots">
+<figure class="grid-plot-card" aria-labelledby="gainBandwidthPlotTitle">
+<figcaption><h3 id="gainBandwidthPlotTitle">Gain vs. Bandwidth</h3><p class="plot-axis-key"><span>X: Absolute gain / V/V ↑</span><span>Y: Bandwidth / MHz ↑</span></p><p id="gainBandwidthPlotStats" class="plot-statistics"></p></figcaption>
+<div class="grid-plot-scroll" tabindex="0" role="region" aria-label="Gain vs. Bandwidth; linear axes"><svg id="gainBandwidthPlot" class="grid-coordinate-plot" viewBox="0 0 640 360" aria-labelledby="gainBandwidthPlotTitle" role="group"></svg></div>
+<div class="grid-legend" aria-label="Marker legend">
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point pareto" cx="14" cy="14" r="6"></circle></svg>Saved Pareto member</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point" cx="14" cy="14" r="6"></circle></svg>Other feasible candidate</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><path class="grid-point excluded" d="M 14 7 L 21 14 L 14 21 L 7 14 Z"></path></svg>Unranked; both values available</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point" cx="14" cy="14" r="6"></circle><circle class="selection-ring" cx="14" cy="14" r="11"></circle></svg>Selected candidate; not another point</span>
+</div>
+<p class="plot-conventions">Linear axes; limits follow the saved values, so the lower-left corner is not necessarily (0, 0). Only candidates with both coordinates are shown; missing values are not zero. Select overlapping points individually in the table.</p>
+<output id="gainBandwidthPlotReadout" class="plot-readout" aria-live="polite">Select or focus a saved point to inspect its coordinates and status.</output>
+</figure>
+<figure class="grid-plot-card" aria-labelledby="gainPowerPlotTitle">
+<figcaption><h3 id="gainPowerPlotTitle">Gain vs. DC Power</h3><p class="plot-axis-key"><span>X: Absolute gain / V/V ↑</span><span>Y: DC power / mW ↓</span></p><p id="gainPowerPlotStats" class="plot-statistics"></p></figcaption>
+<div class="grid-plot-scroll" tabindex="0" role="region" aria-label="Gain vs. DC Power; linear axes"><svg id="gainPowerPlot" class="grid-coordinate-plot" viewBox="0 0 640 360" aria-labelledby="gainPowerPlotTitle" role="group"></svg></div>
+<div class="grid-legend" aria-label="Marker legend">
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point pareto" cx="14" cy="14" r="6"></circle></svg>Saved Pareto member</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point" cx="14" cy="14" r="6"></circle></svg>Other feasible candidate</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><path class="grid-point excluded" d="M 14 7 L 21 14 L 14 21 L 7 14 Z"></path></svg>Unranked; both values available</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point" cx="14" cy="14" r="6"></circle><circle class="selection-ring" cx="14" cy="14" r="11"></circle></svg>Selected candidate; not another point</span>
+</div>
+<p class="plot-conventions">Linear axes; limits follow the saved values, so the lower-left corner is not necessarily (0, 0). Only candidates with both coordinates are shown; missing values are not zero. Select overlapping points individually in the table.</p>
+<output id="gainPowerPlotReadout" class="plot-readout" aria-live="polite">Select or focus a saved point to inspect its coordinates and status.</output>
+</figure>
+<figure class="grid-plot-card" aria-labelledby="bandwidthPowerPlotTitle">
+<figcaption><h3 id="bandwidthPowerPlotTitle">Bandwidth vs. DC Power</h3><p class="plot-axis-key"><span>X: Bandwidth / MHz ↑</span><span>Y: DC power / mW ↓</span></p><p id="bandwidthPowerPlotStats" class="plot-statistics"></p></figcaption>
+<div class="grid-plot-scroll" tabindex="0" role="region" aria-label="Bandwidth vs. DC Power; linear axes"><svg id="bandwidthPowerPlot" class="grid-coordinate-plot" viewBox="0 0 640 360" aria-labelledby="bandwidthPowerPlotTitle" role="group"></svg></div>
+<div class="grid-legend" aria-label="Marker legend">
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point pareto" cx="14" cy="14" r="6"></circle></svg>Saved Pareto member</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point" cx="14" cy="14" r="6"></circle></svg>Other feasible candidate</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><path class="grid-point excluded" d="M 14 7 L 21 14 L 14 21 L 7 14 Z"></path></svg>Unranked; both values available</span>
+<span><svg class="legend-symbol" viewBox="0 0 28 28" aria-hidden="true"><circle class="grid-point" cx="14" cy="14" r="6"></circle><circle class="selection-ring" cx="14" cy="14" r="11"></circle></svg>Selected candidate; not another point</span>
+</div>
+<p class="plot-conventions">Linear axes; limits follow the saved values, so the lower-left corner is not necessarily (0, 0). Only candidates with both coordinates are shown; missing values are not zero. Select overlapping points individually in the table.</p>
+<output id="bandwidthPowerPlotReadout" class="plot-readout" aria-live="polite">Select or focus a saved point to inspect its coordinates and status.</output>
+</figure>
+</div><p id="plotAvailability"></p></section>
+<section id="selectionPanel" class="panel grid-selection" aria-labelledby="selectionTitle"><h2 id="selectionTitle">Selected candidate</h2><p id="selectionIdentity" aria-live="polite"></p><dl id="selectionMetrics" class="grid-readings"></dl><div id="selectionStatus"></div><a id="openCandidateAnalysis" class="grid-primary-link">Open candidate analysis ↗</a><p id="analysisUnavailable" hidden>Analysis unavailable: no checked saved netlist. No default circuit is substituted.<br>缺少已核对网表，不用默认电路替代。</p><details id="selectionDetails" class="grid-details"><summary>Candidate checks & execution</summary><ul id="selectionReasons"></ul><p id="selectionExecution"></p></details></section>
+<section class="panel grid-table-panel" aria-labelledby="candidateTableTitle"><div class="grid-table-toolbar"><h2 id="candidateTableTitle">Saved candidates</h2><label>Show <select id="candidateFilter"><option value="all">All</option><option value="pareto">Saved Pareto</option><option value="feasible">Feasible</option><option value="excluded">Unranked</option></select></label></div><p id="tableCount" aria-live="polite"></p><div class="grid-table-scroll" tabindex="0" role="region" aria-label="Candidate results table; scroll horizontally"><table><thead><tr><th>Candidate</th><th>RD / kΩ</th><th>VBIAS / V</th><th>Region</th><th>|Av| / V/V ↑</th><th>Signed Re(Av) / V/V</th><th>Gain / dB</th><th>Bandwidth / MHz ↑</th><th>Power / mW ↓</th><th>Feasible</th><th>Saved Pareto</th><th>Analysis</th></tr></thead><tbody id="candidateTable"></tbody></table></div></section>
+<details id="gridDetails" class="panel grid-intro grid-details"><summary>Sources, execution & verification scope</summary><p id="gridWarning" class="scope-note"></p><h2>Saved authority & evidence</h2><p id="gridAuthority"></p><div id="gridEvidence"></div><p>Membership is scoped to this saved experiment. A non-dominated point is not a unique or globally optimal design. Available measurements and optimisation eligibility are separate.<br>前沿仅针对本实验；有测量值不等于可参与三目标排名。</p><p>These pages read saved records. They do not execute Grid Search, Random Search, MOBO or SPICE, and do not establish a cross-algorithm performance comparison. The existing single-candidate workflow remains available.</p><p>The fixed Level-1 teaching model and declared external capacitances do not predict manufactured-device performance. Evidence links describe saved artifacts and their current packaging or availability.</p></details>
+</section>
+      <p id="gridRouteError" role="alert" hidden></p>
+      <footer class="analysis-footer">AnalogOpt · Read-only historical evidence · No ranking or simulation is run by this page.</footer>
+    </main>
+  </div>
+  <script id="gridData" type="application/json" translate="no">__DATA__</script>
+  <script>if(document.documentElement.dataset.gridBuild==='ready'){__GRID_APP__}</script>
+</body>
+</html>

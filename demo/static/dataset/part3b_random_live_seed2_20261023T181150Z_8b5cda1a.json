@@ -1,0 +1,1542 @@
+{
+  "experiment_id": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a",
+  "overview": {
+    "view_kind": "saved_random_results",
+    "canonical_schema": "analogopt.workbench.v1",
+    "experiment": {
+      "experiment_id": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a",
+      "seed": 2,
+      "source_format": "random",
+      "evidence_kind": "ltspice",
+      "identity_completeness": "complete",
+      "evaluation_completed": false,
+      "execution_success": null,
+      "budget": {
+        "maximum_reserved_attempts": 1,
+        "reserved_attempts": 1,
+        "by_analysis_reserved": {
+          "dc": 1
+        },
+        "confirmed_executor_launches": 1,
+        "unconfirmed_executor_attempts": 0,
+        "actual_spice_process_launches": 1,
+        "confirmed_spice_by_analysis": {
+          "dc": 1,
+          "ac": 0
+        },
+        "synthetic_executor_calls": 0,
+        "failed_attempts": 0,
+        "executor_elapsed_seconds": 0.818809499964118,
+        "executor_seconds_by_analysis": {
+          "dc": 0.818809499964118,
+          "ac": 0
+        }
+      },
+      "front_completeness": "incomplete",
+      "saved_front_ids": [],
+      "authority_confirmed": true,
+      "authority_refs": [
+        {
+          "artifact_id": "metrics_input.json",
+          "pointer": ""
+        }
+      ],
+      "authority_scope": "Recognised producer fingerprint and saved-record consistency; not an authenticity signature",
+      "source_provisional": null
+    },
+    "objective_directions": {
+      "gain_magnitude_V_per_V": "maximize",
+      "bandwidth_Hz": "maximize",
+      "power_W": "minimize"
+    },
+    "records": [
+      {
+        "identity": {
+          "experiment_id": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a",
+          "record_id": "candidate_000",
+          "candidate_id": "candidate_000"
+        },
+        "parameters": {
+          "RD": {
+            "value": 9582.32558294787,
+            "unit": "ohm",
+            "value_kind": "input",
+            "method": "saved_netlist_parameter",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/parameters/RD"
+              }
+            ],
+            "upstream_evidence_refs": [],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "VBIAS": {
+            "value": 2.8852204715305687,
+            "unit": "V",
+            "value_kind": "input",
+            "method": "saved_netlist_parameter",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/parameters/VBIAS"
+              }
+            ],
+            "upstream_evidence_refs": [],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          }
+        },
+        "measurements": {
+          "gain_magnitude_V_per_V": {
+            "value": null,
+            "unit": "V/V",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_magnitude_V_per_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_real_V_per_V": {
+            "value": null,
+            "unit": "V/V",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_real_V_per_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_dB": {
+            "value": null,
+            "unit": "dB",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_dB"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_phase_deg": {
+            "value": null,
+            "unit": "deg",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_phase_deg"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "bandwidth_Hz": {
+            "value": null,
+            "unit": "Hz",
+            "value_kind": "derived",
+            "method": "first_downward_reference_minus_3dB_crossing",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/bandwidth_Hz"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "power_W": {
+            "value": 0.0024625127900581635,
+            "unit": "W",
+            "value_kind": "derived",
+            "method": "-V(supply)*I(VDD)",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/power_W"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          }
+        },
+        "engineering": {
+          "source_status": "invalid_region",
+          "region": "triode",
+          "bandwidth_status": "not_measured_dc_rejected",
+          "dc_validity": false,
+          "ac_validity": false,
+          "display_usage": "not_measured",
+          "exclusion_reasons": [
+            "invalid_region",
+            "DC not validated in saturation",
+            "AC not validated",
+            "bandwidth unavailable: not_measured_dc_rejected",
+            "Missing/nonpositive/nonfinite objective: gain_magnitude_V_per_V",
+            "Missing/nonpositive/nonfinite objective: bandwidth_Hz"
+          ]
+        },
+        "analyses": {
+          "dc": {
+            "source_executed": true,
+            "process_started": true,
+            "completion_state": "completed",
+            "return_code": 0,
+            "measurement_status": "rejected"
+          },
+          "ac": {
+            "source_executed": false,
+            "process_started": null,
+            "completion_state": "unknown",
+            "return_code": null,
+            "measurement_status": "not_run"
+          }
+        },
+        "optimisation": {
+          "feasibility": false,
+          "source_observation": {
+            "values": {
+              "gain_magnitude_V_per_V": null,
+              "bandwidth_Hz": null,
+              "power_W": 0.0024625127900581635
+            },
+            "mask": {
+              "gain_magnitude_V_per_V": false,
+              "bandwidth_Hz": false,
+              "power_W": true
+            },
+            "units": {
+              "gain_magnitude_V_per_V": "V/V",
+              "bandwidth_Hz": "Hz",
+              "power_W": "W"
+            }
+          },
+          "display_availability": {
+            "gain_magnitude_V_per_V": false,
+            "bandwidth_Hz": false,
+            "power_W": true
+          },
+          "pareto": {
+            "lookup_in_saved_ids": false,
+            "membership": null,
+            "membership_reason": "experiment_incomplete",
+            "scope": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a"
+          }
+        },
+        "analysis_href": "candidates/candidate_000/index.html#analysis"
+      },
+      {
+        "identity": {
+          "experiment_id": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a",
+          "record_id": "candidate_001",
+          "candidate_id": "candidate_001"
+        },
+        "parameters": {
+          "RD": {
+            "value": 1037.2379934046826,
+            "unit": "ohm",
+            "value_kind": "input",
+            "method": "saved_netlist_parameter",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_001/result.json",
+                "pointer": "/parameters/RD"
+              }
+            ],
+            "upstream_evidence_refs": [],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "VBIAS": {
+            "value": 0.9867183893496276,
+            "unit": "V",
+            "value_kind": "input",
+            "method": "saved_netlist_parameter",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_001/result.json",
+                "pointer": "/parameters/VBIAS"
+              }
+            ],
+            "upstream_evidence_refs": [],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          }
+        },
+        "measurements": {
+          "gain_magnitude_V_per_V": {
+            "value": null,
+            "unit": "V/V",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_001/result.json",
+                "pointer": "/summary/gain_magnitude_V_per_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_001/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_real_V_per_V": {
+            "value": null,
+            "unit": "V/V",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_001/result.json",
+                "pointer": "/summary/gain_real_V_per_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_001/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_dB": {
+            "value": null,
+            "unit": "dB",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_001/result.json",
+                "pointer": "/summary/gain_dB"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_001/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_phase_deg": {
+            "value": null,
+            "unit": "deg",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_001/result.json",
+                "pointer": "/summary/gain_phase_deg"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_001/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "bandwidth_Hz": {
+            "value": null,
+            "unit": "Hz",
+            "value_kind": "derived",
+            "method": "first_downward_reference_minus_3dB_crossing",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_001/result.json",
+                "pointer": "/summary/bandwidth_Hz"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_001/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "power_W": {
+            "value": null,
+            "unit": "W",
+            "value_kind": "derived",
+            "method": "-V(supply)*I(VDD)",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_001/result.json",
+                "pointer": "/summary/power_W"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_001/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          }
+        },
+        "engineering": {
+          "source_status": "budget_exhausted",
+          "region": null,
+          "bandwidth_status": "not_measured",
+          "dc_validity": false,
+          "ac_validity": false,
+          "display_usage": "not_measured",
+          "exclusion_reasons": [
+            "budget_exhausted",
+            "DC not validated in saturation",
+            "AC not validated",
+            "bandwidth unavailable: not_measured",
+            "Missing/nonpositive/nonfinite objective: gain_magnitude_V_per_V",
+            "Missing/nonpositive/nonfinite objective: bandwidth_Hz",
+            "Missing/nonpositive/nonfinite objective: power_W"
+          ]
+        },
+        "analyses": {
+          "dc": {
+            "source_executed": false,
+            "process_started": null,
+            "completion_state": "unknown",
+            "return_code": null,
+            "measurement_status": "not_run"
+          },
+          "ac": {
+            "source_executed": false,
+            "process_started": null,
+            "completion_state": "unknown",
+            "return_code": null,
+            "measurement_status": "not_run"
+          }
+        },
+        "optimisation": {
+          "feasibility": false,
+          "source_observation": {
+            "values": {
+              "gain_magnitude_V_per_V": null,
+              "bandwidth_Hz": null,
+              "power_W": null
+            },
+            "mask": {
+              "gain_magnitude_V_per_V": false,
+              "bandwidth_Hz": false,
+              "power_W": false
+            },
+            "units": {
+              "gain_magnitude_V_per_V": "V/V",
+              "bandwidth_Hz": "Hz",
+              "power_W": "W"
+            }
+          },
+          "display_availability": {
+            "gain_magnitude_V_per_V": false,
+            "bandwidth_Hz": false,
+            "power_W": false
+          },
+          "pareto": {
+            "lookup_in_saved_ids": false,
+            "membership": null,
+            "membership_reason": "experiment_incomplete",
+            "scope": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a"
+          }
+        },
+        "analysis_href": null
+      }
+    ],
+    "evidence": [
+      {
+        "artifact_id": "manifest.json",
+        "access_status": "available",
+        "content_status": "read",
+        "content_sha256": "cc020f87b02df54fe2b9d322ceb677365f6718779bd6a4eb10051ed625671e98",
+        "href": null,
+        "packaging_status": "Not Packaged",
+        "source_sha256": "cc020f87b02df54fe2b9d322ceb677365f6718779bd6a4eb10051ed625671e98",
+        "derived_sha256": null
+      },
+      {
+        "artifact_id": "summary.json",
+        "access_status": "available",
+        "content_status": "read",
+        "content_sha256": "9b2a1466503b9b930139884cd01e8c2de48e1fd2bd0ed214f04eac21ef60420b",
+        "href": null,
+        "packaging_status": "Not Packaged",
+        "source_sha256": "9b2a1466503b9b930139884cd01e8c2de48e1fd2bd0ed214f04eac21ef60420b",
+        "derived_sha256": null
+      },
+      {
+        "artifact_id": "evaluations.json",
+        "access_status": "available",
+        "content_status": "read",
+        "content_sha256": "a1fe3bde728a0c631543f9d4faf6dfe85438e1975b7575c1c4414e85cb3fc883",
+        "href": null,
+        "packaging_status": "Not Packaged",
+        "source_sha256": "a1fe3bde728a0c631543f9d4faf6dfe85438e1975b7575c1c4414e85cb3fc883",
+        "derived_sha256": null
+      },
+      {
+        "artifact_id": "metrics_input.json",
+        "access_status": "available",
+        "content_status": "read",
+        "content_sha256": "b57d4512059791af4ebe06d151e8a253f53174c42bef5d75a0c8653059a8f351",
+        "href": null,
+        "packaging_status": "Not Packaged",
+        "source_sha256": "b57d4512059791af4ebe06d151e8a253f53174c42bef5d75a0c8653059a8f351",
+        "derived_sha256": null
+      },
+      {
+        "artifact_id": "launch_ledger.json",
+        "access_status": "available",
+        "content_status": "read",
+        "content_sha256": "843645edf385316b5ddefd80a889ba2776490f15d904ba6bea23fec4fa7ded69",
+        "href": null,
+        "packaging_status": "Not Packaged",
+        "source_sha256": "843645edf385316b5ddefd80a889ba2776490f15d904ba6bea23fec4fa7ded69",
+        "derived_sha256": null
+      }
+    ]
+  },
+  "details": {
+    "candidate_000": {
+      "view_kind": "candidate_analysis",
+      "canonical_schema": "analogopt.workbench.v1",
+      "experiment": {
+        "experiment_id": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a",
+        "source_format": "random",
+        "evidence_kind": "ltspice",
+        "seed": 2,
+        "identity_completeness": "complete",
+        "evaluation_completed": false,
+        "front_completeness": "incomplete"
+      },
+      "record": {
+        "identity": {
+          "experiment_id": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a",
+          "record_id": "candidate_000",
+          "candidate_id": "candidate_000"
+        },
+        "circuit": {
+          "inputs": {
+            "VDD": {
+              "value": 5.0,
+              "unit": "V",
+              "value_kind": "input",
+              "method": "saved_netlist_parameter",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/parameters/VDD"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "VBIAS": {
+              "value": 2.8852204715305687,
+              "unit": "V",
+              "value_kind": "input",
+              "method": "saved_netlist_parameter",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/parameters/VBIAS"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "RD": {
+              "value": 9582.32558294787,
+              "unit": "ohm",
+              "value_kind": "input",
+              "method": "saved_netlist_parameter",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/parameters/RD"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "VTO": {
+              "value": 1.0,
+              "unit": "V",
+              "value_kind": "input",
+              "method": "saved_netlist_parameter",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/parameters/VTO"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "KP": {
+              "value": 0.001,
+              "unit": "A/V^2",
+              "value_kind": "input",
+              "method": "saved_netlist_parameter",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/parameters/KP"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "LAMBDA": {
+              "value": 0.02,
+              "unit": "1/V",
+              "value_kind": "input",
+              "method": "saved_netlist_parameter",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/parameters/LAMBDA"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "W": {
+              "value": 1e-05,
+              "unit": "m",
+              "value_kind": "input",
+              "method": "saved_netlist_parameter",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/parameters/W"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "L": {
+              "value": 1e-05,
+              "unit": "m",
+              "value_kind": "input",
+              "method": "saved_netlist_parameter",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/parameters/L"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "cgs": {
+              "value": 1e-12,
+              "unit": "F",
+              "value_kind": "input",
+              "method": "fixed_external_capacitance",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/capacitances_F/cgs"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "cgd": {
+              "value": 1e-12,
+              "unit": "F",
+              "value_kind": "input",
+              "method": "fixed_external_capacitance",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/capacitances_F/cgd"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            },
+            "cdb": {
+              "value": 1e-12,
+              "unit": "F",
+              "value_kind": "input",
+              "method": "fixed_external_capacitance",
+              "availability": "available",
+              "missing_reason": null,
+              "stored_source_refs": [
+                {
+                  "artifact_id": "candidate_000/result.json",
+                  "pointer": "/capacitances_F/cdb"
+                }
+              ],
+              "upstream_evidence_refs": [],
+              "integrity_status": "consistent",
+              "integrity_scope": "saved_record_consistency"
+            }
+          },
+          "recorded_netlist": {
+            "parameters": {
+              "VDD": 5.0,
+              "VBIAS": 2.8852204715305687,
+              "RD": 9582.32558294787,
+              "VTO": 1.0,
+              "KP": 0.001,
+              "LAMBDA": 0.02,
+              "W": 1e-05,
+              "L": 1e-05
+            },
+            "RD_ohm": 9582.32558294787,
+            "VDD_V": 5.0,
+            "VBIAS_V": 2.8852204715305687,
+            "VSOURCE_V": 0.0,
+            "W_m": 1e-05,
+            "L_m": 1e-05,
+            "model": {
+              "LEVEL": 1.0,
+              "VTO": 1.0,
+              "KP": 0.001,
+              "LAMBDA": 0.02,
+              "GAMMA": 0.0
+            },
+            "temperature_C": 27,
+            "capacitances_F": {
+              "cgs": 1e-12,
+              "cgd": 1e-12,
+              "cdb": 1e-12
+            },
+            "components": [
+              {
+                "name": "VDD",
+                "nodes": [
+                  "supply",
+                  "0"
+                ]
+              },
+              {
+                "name": "VGATE",
+                "nodes": [
+                  "g",
+                  "0"
+                ]
+              },
+              {
+                "name": "RD",
+                "nodes": [
+                  "supply",
+                  "d"
+                ]
+              },
+              {
+                "name": "M1",
+                "nodes": [
+                  "d",
+                  "g",
+                  "s",
+                  "s"
+                ]
+              },
+              {
+                "name": "VSOURCE",
+                "nodes": [
+                  "s",
+                  "0"
+                ]
+              },
+              {
+                "name": "C_cgs",
+                "nodes": [
+                  "g",
+                  "s"
+                ]
+              },
+              {
+                "name": "C_cgd",
+                "nodes": [
+                  "g",
+                  "d"
+                ]
+              },
+              {
+                "name": "C_cdb",
+                "nodes": [
+                  "d",
+                  "s"
+                ]
+              }
+            ]
+          },
+          "netlist_status": "checked"
+        },
+        "analyses": {
+          "dc": {
+            "process_started": true,
+            "source_executed": true,
+            "completion_state": "completed",
+            "return_code": 0,
+            "measurement_status": "rejected",
+            "attempt_id": 1,
+            "attempt_id_source": "ledger",
+            "attempt_id_ledger_verified": true,
+            "failure_recorded": false,
+            "execution_ref": {
+              "artifact_id": "candidate_000/op/execution.json",
+              "pointer": ""
+            }
+          },
+          "ac": {
+            "process_started": null,
+            "source_executed": false,
+            "completion_state": "unknown",
+            "return_code": null,
+            "measurement_status": "not_run",
+            "attempt_id": null,
+            "attempt_id_source": "not_recorded",
+            "attempt_id_ledger_verified": null,
+            "failure_recorded": false,
+            "execution_ref": null
+          }
+        },
+        "measurements": {
+          "VG_V": {
+            "value": 2.885220471530569,
+            "unit": "V",
+            "value_kind": "measured",
+            "method": "LTspice_operating_point",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/VG_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "VD_V": {
+            "value": 0.2806801386978651,
+            "unit": "V",
+            "value_kind": "measured",
+            "method": "LTspice_operating_point",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/VD_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "VS_V": {
+            "value": 0.0,
+            "unit": "V",
+            "value_kind": "measured",
+            "method": "LTspice_operating_point",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/VS_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "ID_A": {
+            "value": 0.0004925025542004147,
+            "unit": "A",
+            "value_kind": "measured",
+            "method": "LTspice_operating_point",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/ID_A"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "VGS_V": {
+            "value": 2.885220471530569,
+            "unit": "V",
+            "value_kind": "derived",
+            "method": "VG-VS",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/VGS_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "VDS_V": {
+            "value": 0.2806801386978651,
+            "unit": "V",
+            "value_kind": "derived",
+            "method": "VD-VS",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/VDS_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "VT_V": {
+            "value": 1.0,
+            "unit": "V",
+            "value_kind": "derived",
+            "method": "model_VTO_under_recorded_Level1_conditions",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/dc/region/threshold_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "VOV_V": {
+            "value": 1.8852204715305692,
+            "unit": "V",
+            "value_kind": "derived",
+            "method": "VGS-VT",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/dc/region/overdrive_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "saturation_margin_V": {
+            "value": -1.6045403328327041,
+            "unit": "V",
+            "value_kind": "derived",
+            "method": "VDS-(VGS-VT)",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/saturation_margin_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_real_V_per_V": {
+            "value": null,
+            "unit": "V/V",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_real_V_per_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_imag_V_per_V": {
+            "value": null,
+            "unit": "V/V",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_imag_V_per_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_magnitude_V_per_V": {
+            "value": null,
+            "unit": "V/V",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_magnitude_V_per_V"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_dB": {
+            "value": null,
+            "unit": "dB",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_dB"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "gain_phase_deg": {
+            "value": null,
+            "unit": "deg",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/gain_phase_deg"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "reference_frequency_Hz": {
+            "value": null,
+            "unit": "Hz",
+            "value_kind": "derived",
+            "method": "saved_AC_reference",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/reference_frequency_Hz"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "bandwidth_Hz": {
+            "value": null,
+            "unit": "Hz",
+            "value_kind": "derived",
+            "method": "first_downward_reference_minus_3dB_crossing",
+            "availability": "unavailable",
+            "missing_reason": "not_measured",
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/bandwidth_Hz"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/ac/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          },
+          "power_W": {
+            "value": 0.0024625127900581635,
+            "unit": "W",
+            "value_kind": "derived",
+            "method": "-V(supply)*I(VDD)",
+            "availability": "available",
+            "missing_reason": null,
+            "stored_source_refs": [
+              {
+                "artifact_id": "candidate_000/result.json",
+                "pointer": "/summary/power_W"
+              }
+            ],
+            "upstream_evidence_refs": [
+              {
+                "artifact_id": "candidate_000/op/circuit.raw",
+                "pointer": ""
+              }
+            ],
+            "integrity_status": "consistent",
+            "integrity_scope": "saved_record_consistency"
+          }
+        },
+        "engineering": {
+          "source_status": "invalid_region",
+          "region": "triode",
+          "dc_validity": false,
+          "ac_validity": false,
+          "bandwidth_status": "not_measured_dc_rejected",
+          "source_diagnostic_only": false,
+          "display_usage": "not_measured",
+          "exclusion_reasons": [
+            "invalid_region",
+            "DC not validated in saturation",
+            "AC not validated",
+            "bandwidth unavailable: not_measured_dc_rejected",
+            "Missing/nonpositive/nonfinite objective: gain_magnitude_V_per_V",
+            "Missing/nonpositive/nonfinite objective: bandwidth_Hz"
+          ]
+        },
+        "optimisation": {
+          "feasibility": false,
+          "source_observation": {
+            "values": {
+              "gain_magnitude_V_per_V": null,
+              "bandwidth_Hz": null,
+              "power_W": 0.0024625127900581635
+            },
+            "mask": {
+              "gain_magnitude_V_per_V": false,
+              "bandwidth_Hz": false,
+              "power_W": true
+            },
+            "units": {
+              "gain_magnitude_V_per_V": "V/V",
+              "bandwidth_Hz": "Hz",
+              "power_W": "W"
+            }
+          },
+          "display_availability": {
+            "gain_magnitude_V_per_V": false,
+            "bandwidth_Hz": false,
+            "power_W": true
+          },
+          "pareto": {
+            "lookup_in_saved_ids": false,
+            "membership": null,
+            "membership_reason": "experiment_incomplete",
+            "scope": "part3b_random_live_seed2_20261023T181150Z_8b5cda1a"
+          }
+        }
+      },
+      "response": null,
+      "evidence": [
+        {
+          "artifact_id": "manifest.json",
+          "access_status": "available",
+          "content_status": "read",
+          "content_sha256": "cc020f87b02df54fe2b9d322ceb677365f6718779bd6a4eb10051ed625671e98",
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "cc020f87b02df54fe2b9d322ceb677365f6718779bd6a4eb10051ed625671e98",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "summary.json",
+          "access_status": "available",
+          "content_status": "read",
+          "content_sha256": "9b2a1466503b9b930139884cd01e8c2de48e1fd2bd0ed214f04eac21ef60420b",
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "9b2a1466503b9b930139884cd01e8c2de48e1fd2bd0ed214f04eac21ef60420b",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "evaluations.json",
+          "access_status": "available",
+          "content_status": "read",
+          "content_sha256": "a1fe3bde728a0c631543f9d4faf6dfe85438e1975b7575c1c4414e85cb3fc883",
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "a1fe3bde728a0c631543f9d4faf6dfe85438e1975b7575c1c4414e85cb3fc883",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "metrics_input.json",
+          "access_status": "available",
+          "content_status": "read",
+          "content_sha256": "b57d4512059791af4ebe06d151e8a253f53174c42bef5d75a0c8653059a8f351",
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "b57d4512059791af4ebe06d151e8a253f53174c42bef5d75a0c8653059a8f351",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "launch_ledger.json",
+          "access_status": "available",
+          "content_status": "read",
+          "content_sha256": "843645edf385316b5ddefd80a889ba2776490f15d904ba6bea23fec4fa7ded69",
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "843645edf385316b5ddefd80a889ba2776490f15d904ba6bea23fec4fa7ded69",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/result.json",
+          "access_status": "available",
+          "content_status": "read",
+          "content_sha256": "cfc0265ab32a95b8ecaa616c9b0b9fcf909e5ec61220e427a4167cf6e4673273",
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "cfc0265ab32a95b8ecaa616c9b0b9fcf909e5ec61220e427a4167cf6e4673273",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/op/circuit.cir",
+          "access_status": "available",
+          "content_status": "read",
+          "content_sha256": "8965a7b6aa60a010378d12b2b38402e8a9e8c8751e7d9d40792d8a7c0e6df7f4",
+          "href": "../evidence/part3b_random_live_seed2_20261023T181150Z_8b5cda1a/candidate_000/op/circuit.cir",
+          "packaging_status": "Packaged",
+          "source_sha256": "8965a7b6aa60a010378d12b2b38402e8a9e8c8751e7d9d40792d8a7c0e6df7f4",
+          "derived_sha256": "8965a7b6aa60a010378d12b2b38402e8a9e8c8751e7d9d40792d8a7c0e6df7f4"
+        },
+        {
+          "artifact_id": "candidate_000/op/execution.json",
+          "access_status": "available",
+          "content_status": "read",
+          "content_sha256": "b8612a883ad0b06c69d47ec049267b4c22e49b859254431cf4a8da9cc1f326ad",
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "b8612a883ad0b06c69d47ec049267b4c22e49b859254431cf4a8da9cc1f326ad",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/op/circuit.raw",
+          "access_status": "available",
+          "content_status": "existence_only",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "46d3e103a36029aec968c4f43117c68fc11c180f99fc978d05f112d218624de7",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/op/circuit.log",
+          "access_status": "available",
+          "content_status": "existence_only",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "a4fcedb11dda4e46ccd931055e79a958c8358f49a23d51a020204db5d747ae6a",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/op/stdout.txt",
+          "access_status": "available",
+          "content_status": "existence_only",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/op/stderr.txt",
+          "access_status": "available",
+          "content_status": "existence_only",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Not Packaged",
+          "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/ac/circuit.cir",
+          "access_status": "missing",
+          "content_status": "missing",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Source Missing",
+          "source_sha256": null,
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/ac/execution.json",
+          "access_status": "missing",
+          "content_status": "missing",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Source Missing",
+          "source_sha256": null,
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/ac/circuit.raw",
+          "access_status": "missing",
+          "content_status": "missing",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Source Missing",
+          "source_sha256": null,
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/ac/circuit.log",
+          "access_status": "missing",
+          "content_status": "missing",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Source Missing",
+          "source_sha256": null,
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/ac/stdout.txt",
+          "access_status": "missing",
+          "content_status": "missing",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Source Missing",
+          "source_sha256": null,
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/ac/stderr.txt",
+          "access_status": "missing",
+          "content_status": "missing",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Source Missing",
+          "source_sha256": null,
+          "derived_sha256": null
+        },
+        {
+          "artifact_id": "candidate_000/ac/circuit.op.raw",
+          "access_status": "missing",
+          "content_status": "missing",
+          "content_sha256": null,
+          "href": null,
+          "packaging_status": "Source Missing",
+          "source_sha256": null,
+          "derived_sha256": null
+        }
+      ]
+    }
+  },
+  "navigation_context": "overview/detail navigation fields retain their HTML page context; evidence hrefs are relative to dataset/"
+}
